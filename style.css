@@ -1,0 +1,765 @@
+/* 
+/*
+   ====================================================
+   ROMANTIC MOBILE-FIRST APP DESIGN SYSTEM
+   ====================================================
+*/
+
+:root {
+    /* Color Palette - Deeper & Richer Romantic Vibes */
+    --primary-pink: #ff6b81;
+    --secondary-blush: #ff9a9e;
+    --deep-red: #c0392b;
+    --gold: #ffd700;
+    --bg-dark: #0f0507;
+    --bg-gradient: radial-gradient(circle at center, #2c0e18 0%, #0f0507 100%);
+    --text-white: #fdf0f0;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Typography - Restored Premium Mix */
+    --font-heading: 'Playfair Display', serif;
+    --font-script: 'Dancing Script', cursive;
+    --font-body: 'Outfit', sans-serif;
+
+    /* Spacing & Borders */
+    --section-padding: 4rem 1.5rem;
+    --card-radius: 30px;
+    --btn-radius: 50px;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/*
+   BASE STYLES
+   ====================================================
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    /* Base for body text 16px */
+}
+
+body {
+    background: var(--bg-dark);
+    background-image: var(--bg-gradient);
+    color: var(--text-white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Typography Scale - More Elegant */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.3;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+/* ~28px */
+h2 {
+    font-size: 1.5rem;
+}
+
+/* ~24px */
+p {
+    font-size: 1rem;
+}
+
+/* 16px */
+
+.script-font {
+    font-family: var(--font-script);
+    font-size: 2.8rem;
+    color: var(--primary-pink);
+    text-shadow: 0 0 10px rgba(255, 107, 129, 0.3);
+}
+
+.big-script {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    line-height: 1.2;
+    color: var(--primary-pink);
+    text-shadow: 0 0 20px rgba(255, 117, 140, 0.5);
+    margin-bottom: 1.5rem;
+}
+
+/* General Layout Members */
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--section-padding);
+    position: relative;
+    z-index: 10;
+}
+
+.content-center {
+    width: 100%;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 
+   UI COMPONENTS (App-like Feel)
+   ====================================================
+*/
+
+/* Buttons - Thumb-Friendly */
+.primary-btn {
+    background: linear-gradient(45deg, var(--primary-pink), #ff4757);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: var(--btn-radius);
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(255, 117, 140, 0.4);
+    transition: all 0.3s ease;
+    margin-top: 1.5rem;
+    width: 85%;
+    max-width: 300px;
+}
+
+.primary-btn:active {
+    transform: scale(0.95);
+}
+
+.mt-4 {
+    margin-top: 2rem !important;
+}
+
+.mt-5 {
+    margin-top: 3rem !important;
+}
+
+.fade-in-delay {
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.8s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: var(--btn-radius);
+    font-size: 0.9rem;
+}
+
+/* Floating Hearts Background */
+.floating-hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -10vh;
+    color: rgba(255, 117, 140, 0.2);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 
+   SECTIONS STYLING
+   ====================================================
+*/
+
+/* Landing Page */
+.glow-text {
+    font-size: 2rem;
+    text-shadow: 0 0 15px rgba(255, 117, 140, 0.8);
+    margin-bottom: 1rem;
+}
+
+/* Quiz Section */
+.quiz-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--card-radius);
+    width: 100%;
+    box-shadow: var(--shadow-soft);
+}
+
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.quiz-option {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-white);
+    padding: 1.2rem;
+    border-radius: 15px;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.quiz-option:active,
+.quiz-option:hover {
+    background: rgba(255, 107, 129, 0.2);
+    border-color: var(--primary-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 129, 0.2);
+}
+
+/* Heart Pulse Overlay on Correct Answer */
+.heart-overlay-effect {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 15rem;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.heart-overlay-effect.animate {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0.8;
+}
+
+.quiz-progress {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary-pink);
+    transition: width 0.4s ease;
+}
+
+/* Main Content Scrollable Area */
+.main-scroll {
+    overflow-x: hidden;
+}
+
+.content-section {
+    padding: var(--section-padding);
+    width: 100%;
+    animation: fadeInSection 1s ease-out;
+}
+
+@keyframes fadeInSection {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Love Letter - Mobile Optimized */
+.paper-texture {
+    background: #fff;
+    color: #333;
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--card-radius);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--deep-red);
+    margin-bottom: 1.5rem;
+}
+
+.letter-body p {
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+}
+
+.highlight-text {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    color: var(--primary-pink);
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.signature {
+    text-align: right;
+    font-family: var(--font-script);
+    font-size: 2rem;
+}
+
+/* Gallery - Single Column on Mobile */
+.gallery-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    width: 100%;
+    margin-top: 3rem;
+}
+
+.heart-frame {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem 1rem;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.img-container {
+    width: 200px;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>") no-repeat center;
+    mask-size: contain;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>") no-repeat center;
+    -webkit-mask-size: contain;
+}
+
+.caption {
+    font-size: 0.95rem;
+    font-style: italic;
+    margin-top: 1.5rem;
+    text-align: center;
+    opacity: 0.9;
+}
+
+/* Timer - Premium Restored Look */
+.timer-display {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    flex-wrap: wrap;
+}
+
+.wedding-style {
+    border-color: var(--primary-pink);
+    box-shadow: 0 0 20px rgba(255, 117, 140, 0.2);
+}
+
+.time-box {
+    text-align: center;
+    padding: 0.5rem;
+    min-width: 70px;
+}
+
+.time-box span {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--gold);
+    display: block;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.wedding-style .time-box span {
+    color: var(--primary-pink);
+    text-shadow: 0 0 10px rgba(255, 117, 140, 0.4);
+}
+
+.time-box label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    color: var(--text-white);
+}
+
+.wedding-countdown-container {
+    margin-top: 4rem;
+}
+
+/* Proposal Screen - App Screen Style */
+.promise-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--gold);
+    padding: 3rem 1.5rem;
+    border-radius: var(--card-radius);
+    text-align: center;
+    width: 100%;
+}
+
+.gift-container {
+    margin: 2.5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gift-box-wrapper {
+    width: 100px;
+    height: 80px;
+    background: var(--primary-pink);
+    position: relative;
+    border-radius: 8px;
+    transition: transform 0.4s;
+}
+
+.gift-lid {
+    width: 110px;
+    height: 25px;
+    background: #ff4757;
+    position: absolute;
+    top: -20px;
+    left: -5px;
+    border-radius: 4px;
+    transition: all 0.6s ease;
+}
+
+.gift-container.open .gift-lid {
+    transform: translateY(-50px) rotate(-10deg);
+    opacity: 0;
+}
+
+.gift-reason-msg {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--gold);
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.buttons-container-fixed {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: center;
+    margin-top: 2rem;
+    width: 100%;
+}
+
+.yes-btn-final {
+    background: #27ae60;
+    width: 90%;
+    padding: 1.2rem;
+    border-radius: var(--btn-radius);
+    color: white;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: none;
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+.no-btn-interactive {
+    background: #444;
+    width: 70%;
+    padding: 1rem;
+    border-radius: var(--btn-radius);
+    color: #ccc;
+    border: none;
+}
+
+/* 
+   ====================================================
+   PROFESSIONAL PREMIUM CLIMAX STYLING
+   ====================================================
+*/
+
+.aesthetic-final-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5000;
+    /* Professional Color Grade: Deep Night Wine to Royal Crimson */
+    background: linear-gradient(135deg, #0f0507 0%, #2c0e18 40%, #1a0b12 80%, #2c0e18 100%);
+    background-attachment: fixed;
+    overflow-y: auto;
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Texture overlay for cinematic depth */
+.aesthetic-final-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/dust.png');
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Sophisticated Watermark */
+.watermark-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.03;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-content: space-around;
+}
+
+.watermark-overlay span {
+    font-size: 0.9rem;
+    transform: rotate(-25deg);
+    font-family: var(--font-body);
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.climax-title {
+    font-family: var(--font-script);
+    font-size: 3.5rem;
+    background: linear-gradient(to bottom, #fff, #ffd700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    position: relative;
+}
+
+.climax-subtitle {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--secondary-blush);
+    margin-bottom: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 400;
+    z-index: 10;
+    position: relative;
+}
+
+/* Subtle, Elegant Glow */
+.glow-word {
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    font-weight: 600;
+}
+
+/* Refined Glass Card */
+.luxury-border {
+    position: relative;
+    background: rgba(15, 5, 7, 0.65);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.02);
+    z-index: 10;
+}
+
+.glass-letter {
+    padding: 3rem 2rem;
+    border-radius: 40px;
+    width: 100%;
+    max-width: 650px;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    position: relative;
+}
+
+.letter-extension {
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 2.5rem;
+}
+
+.letter-intro {
+    font-family: var(--font-script);
+    font-size: 2.5rem;
+    color: var(--primary-pink);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(255, 107, 129, 0.2);
+}
+
+.letter-closing,
+.signature {
+    font-family: var(--font-script);
+    color: var(--primary-pink);
+    text-align: right;
+}
+
+.letter-closing {
+    font-size: 2rem;
+    margin-top: 2rem;
+}
+
+.signature {
+    font-size: 2.4rem;
+    line-height: 1.2;
+    margin-top: 0.5rem;
+}
+
+.sealed-with-love {
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 3rem;
+    opacity: 0.8;
+}
+
+.sparkle-stars {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    .climax-title {
+        font-size: 2.8rem;
+    }
+
+    .climax-subtitle {
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+    }
+
+    .glass-letter {
+        padding: 2rem 1.5rem;
+        border-radius: 30px;
+    }
+
+    .letter-intro {
+        font-size: 2.2rem;
+    }
+
+    .signature {
+        font-size: 2rem;
+    }
+}
+
+/* 
+   RESPONSIVE (Desktop / Tablet)
+   ====================================================
+*/
+
+@media (min-width: 768px) {
+    html {
+        font-size: 18px;
+    }
+
+    .screen {
+        padding: 4rem;
+    }
+
+    .content-center,
+    .quiz-container,
+    .paper-texture,
+    .promise-card,
+    .aesthetic-content {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+
+    .buttons-container-fixed {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .yes-btn-final,
+    .no-btn-interactive {
+        width: auto;
+        padding: 1rem 3rem;
+    }
+
+    .primary-btn {
+        width: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

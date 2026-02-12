@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Floating Background Hearts -->
+    <div class="floating-hearts-container" id="floatingHearts"></div>
+    <div id="heartOverlay" class="heart-overlay-effect">❤️</div>
+
+    <!-- Audio Player (Autoplay attempted, user interaction fallback) -->
+    <audio id="bgMusic" loop>
+        <source src="audio1.mpeg" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="musicToggle" class="music-btn">🎵 Play Music</button>
+
+    <!-- SECTION 1: LANDING PAGE -->
+    <section id="landingCallback" class="screen active">
+        <div class="content-center">
+            <h1 class="glow-text">Every love story is beautiful…</h1>
+            <h2 class="sub-glow-text">But ours is my favorite.</h2>
+            <button class="primary-btn glow-effect" onclick="startJourney()">Begin Our Love Story 💖</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE QUIZ -->
+    <section id="quizSection" class="screen hidden">
+        <div class="quiz-container">
+            <h2 id="quizQuestion" class="script-font">Question 1</h2>
+            <div id="quizOptions" class="options-grid"></div>
+            <div id="quizFeedback" class="quiz-feedback-msg"></div>
+            <div class="quiz-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: QUIZ RESULT TRANSITION -->
+    <section id="quizResult" class="screen hidden">
+        <div class="content-center">
+            <h1 class="big-script">You don’t just know our story…</h1>
+            <h2 class="fade-in-delay">You ARE my favorite chapter. ❤️</h2>
+            <button class="primary-btn mt-4" onclick="showMainContent()">Enter Our World ✨</button>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MAIN CONTENT (SCROLLABLE) -->
+    <div id="mainContent" class="main-scroll hidden">
+
+        <!-- LOVE LETTER -->
+        <section class="content-section letter-section">
+            <div class="paper-texture">
+                <h2 class="section-title">For Sameer ❤️</h2>
+                <div class="letter-body">
+                    <p>Sameer,</p>
+                    <p>The day I saw you — May 24 — I didn’t know my life was about to change so beautifully. Until that
+                        moment, I never imagined I would be loved by a man like you. A man who loves with honesty,
+                        protects with strength, cares with softness, and supports without conditions. Before you, I
+                        didn’t even know love could feel this safe. But with you, everything feels calm… steady…
+                        certain.</p>
+
+                    <p>You didn’t just enter my life — you became my peace. The way you care for me, the way you notice
+                        the smallest changes in my mood, the way you make sure I am okay even when I say I’m fine… it
+                        means more than I can ever explain. Your love isn’t loud, it isn’t showy — it is consistent,
+                        strong, and real. And that’s what makes it so powerful.</p>
+
+                    <p>What touches my heart the most is how you support my career and my dreams. You never made me feel
+                        small for wanting more. You never asked me to choose between love and ambition. Instead, you
+                        stood beside me and said, “Go shine.” You believe in me even on days when I doubt myself. You
+                        celebrate my wins like they are yours. You encourage me to grow, to learn, to become stronger.
+                        Having a partner who supports my goals and respects my passion is something I once prayed for —
+                        and God sent me you.</p>
+
+                    <p>With you, I don’t feel judged. I feel understood. I don’t feel pressured. I feel protected. You
+                        make me feel like I can conquer the world, because I know at the end of the day, I have you.
+                        Your presence in my life is not just love… it is strength. It is reassurance. It is home.</p>
+
+                    <p>I never thought I would be loved this purely, this patiently, this beautifully. But you proved to
+                        me that real love exists. And I promise you this — just like you stand by me, I will always
+                        stand by you. Through every success, every struggle, every dream, every storm.</p>
+
+                    <p class="highlight-text">May 24 was the day I saw you…<br>But every day after that, I choose you.
+                        ❤️</p>
+
+                    <p class="signature">Forever yours,</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMORY GALLERY -->
+        <section class="content-section gallery-section">
+            <h2 class="section-title white-glow">Our Beautiful Moments 📸</h2>
+            <div class="gallery-grid">
+                <div class="heart-frame">
+                    <div class="img-wrapper">
+                        <div class="img-container" style="background-image: url('photo1.jpeg');"></div>
+                    </div>
+                    <p class="caption">"That day, I didn’t just sit in front of you…<br>I sat in front of my future.
+                        💖<br>Between shy smiles and silent prayers,<br>my heart quietly whispered — it’s him." 🌸✨</p>
+                </div>
+                <div class="heart-frame">
+                    <div class="img-wrapper">
+                        <div class="img-container"
+                            style="background-image: url('photo2.jpeg'); background-position: center center;"></div>
+                    </div>
+                    <p class="caption">"On that balcony, under the open sky,<br>our words were simple… but our hearts
+                        spoke deeply. 💞<br>Some conversations change everything —<br>that evening was ours." 🌙✨</p>
+                </div>
+                <div class="heart-frame">
+                    <div class="img-wrapper">
+                        <div class="img-container" style="background-image: url('photo3.jpeg');"></div>
+                    </div>
+                    <p class="caption">"In front of our families, with blessings all around,<br>our story turned into a
+                        promise. 💖<br>That day wasn’t just an engagement —<br>it was the start of our forever." ✨🌸</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOVE TIMERS -->
+        <section class="content-section timer-section">
+            <!-- Time Since First Meet -->
+            <h2 class="section-title gold-glow">Time since we first met...<br><span class="date-subtitle">(May 24,
+                    2025)</span></h2>
+            <div id="timer" class="timer-display">
+                <div class="time-box"><span id="days">0</span><label>Days</label></div>
+                <div class="time-box"><span id="hours">0</span><label>Hours</label></div>
+                <div class="time-box"><span id="minutes">0</span><label>Minutes</label></div>
+                <div class="time-box"><span id="seconds">0</span><label>Seconds</label></div>
+            </div>
+
+            <!-- Wedding Countdown -->
+            <div class="wedding-countdown-container">
+                <h2 class="section-title white-glow mt-5">Countdown to our Forever 💍<br><span
+                        class="date-subtitle">(May 10, 2026)</span></h2>
+                <div id="weddingTimer" class="timer-display wedding-style">
+                    <div class="time-box"><span id="w_days">0</span><label>Days</label></div>
+                    <div class="time-box"><span id="w_hours">0</span><label>Hours</label></div>
+                    <div class="time-box"><span id="w_minutes">0</span><label>Minutes</label></div>
+                    <div class="time-box"><span id="w_seconds">0</span><label>Seconds</label></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUTURE PROMISE SECTION -->
+        <section class="content-section promise-section" id="proposalSection">
+            <div class="promise-card" id="proposalCard">
+                <div id="proposalContent">
+                    <h2 class="script-font big-text">I choose you.<br>Every day.<br>In every lifetime. ❤️</h2>
+                    <h3 class="question-text">Will you be mine forever?</h3>
+
+                    <!-- Gift Box Section (Visible after clicking NO) -->
+                    <div id="giftSection" class="gift-container hidden" onclick="openGift()">
+                        <div class="gift-box-wrapper">
+                            <div class="gift-lid"></div>
+                            <div class="gift-body"></div>
+                        </div>
+                        <div id="giftReason" class="gift-reason-msg hidden"></div>
+                    </div>
+
+                    <div class="buttons-container-fixed">
+                        <button class="yes-btn-final" onclick="showFinalPage()">YES ❤️</button>
+                        <button class="no-btn-interactive" id="noBtn" onclick="handleNoClick()">No</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL AESTHETIC LOVE LETTER PAGE (Fairy-tale Climax) -->
+        <section id="finalAestheticPage" class="screen hidden aesthetic-final-page">
+            <!-- Background Watermark -->
+            <div class="watermark-overlay">
+                <span>Love Baby & Mr. Husband Forever ❤️</span>
+                <span>Love Baby & Mr. Husband Forever ❤️</span>
+                <span>Love Baby & Mr. Husband Forever ❤️</span>
+                <span>Love Baby & Mr. Husband Forever ❤️</span>
+            </div>
+
+            <div class="aesthetic-content">
+                <div class="sparkle-stars">✨ 💖 ✨</div>
+                <h1 class="climax-title">Mr. Husband Said <span class="glow-word">YES</span> ❤️</h1>
+                <h2 class="climax-subtitle">He chose me. He chose us. He chose <span class="glow-word">forever</span>.
+                </h2>
+
+                <div class="glass-letter luxury-border">
+                    <p class="letter-intro">My Dearest Sameer,</p>
+                    <p>In your arms, I found a home I never knew I was looking for. You are the answer to every silent
+                        prayer and every whispered wish I ever made to the stars.</p>
+                    <p>This is not just a 'Yes'. This is a promise. A promise to <span class="glow-word">love</span> you
+                        when the world is loud and
+                        when it is quiet. To choose you in every version of reality, across every timeline, and in every
+                        breath I take.</p>
+                    <p>You are my soulmate, my best friend, and my <span class="glow-word">forever</span> peace. I <span
+                            class="glow-word">love</span> you beyond words, beyond time,
+                        and beyond measure.</p>
+                    <p class="letter-closing">Yours, <span class="glow-word">Forever</span> & <span
+                            class="glow-word">Always</span></p>
+
+                    <div class="letter-extension">
+                        <p>And before I end this page, I just want to say thank you…</p>
+                        <p>Thank you for <span class="glow-word">loving</span> me in ways I didn’t even know I needed.
+                        </p>
+                        <p>Thank you for being patient with me, understanding me, and choosing me every single day.</p>
+                        <p>You walked into my life and turned it into something softer, safer, and more beautiful.</p>
+                        <p>You didn’t just <span class="glow-word">love</span> me — you respected my dreams, supported
+                            my career, encouraged my growth, and stood beside me like a true partner.</p>
+                        <p class="mt-4"><span class="glow-word">Mr. Husband</span>,</p>
+                        <p>I don’t know what I did to deserve a man like you… but I promise to cherish you, protect you,
+                            and <span class="glow-word">love</span> you with the same intensity you love me.</p>
+                        <p>I will <span class="glow-word">always</span> be your biggest supporter, your loudest
+                            cheerleader, and your safest place.</p>
+                        <p>Thank you for being my strength when I feel weak.</p>
+                        <p>Thank you for being calm when I overthink.</p>
+                        <p>Thank you for being mine.</p>
+                        <p class="highlight-text mt-4">This “Yes” is not just a moment.<br>It’s the beginning of our
+                            <span class="glow-word">forever</span>.
+                        </p>
+                        <p class="signature mt-4">Forever yours,<br>Your future wife ❤️</p>
+                    </div>
+
+                    <div class="sealed-with-love">💋 ❤️ 💋</div>
+                </div>
+                <button class="primary-btn mt-5" onclick="location.reload()">Re-live Our Story ✨</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
